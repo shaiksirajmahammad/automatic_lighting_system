@@ -1,0 +1,543 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ===== SCENE ===== */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  transition: background 1.5s ease;
+}
+
+.scene.day {
+  background: linear-gradient(180deg, #4FC3F7 0%, #81D4FA 35%, #B3E5FC 65%, #E1F5FE 100%);
+}
+
+.scene.night {
+  background: linear-gradient(180deg, #020818 0%, #060d2a 30%, #0a1440 65%, #0f1a4a 100%);
+}
+
+/* ===== SUN ===== */
+.sun {
+  position: absolute;
+  top: 50px;
+  right: 120px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #FFF176, #FFD600 50%, #FF8F00 100%);
+  box-shadow: 0 0 0 15px rgba(255,220,50,0.15), 0 0 0 35px rgba(255,200,50,0.1), 0 0 60px 30px rgba(255,180,30,0.3);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.scene.night .sun {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+/* Sun rays */
+.sun::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,220,50,0.15) 0deg 10deg, transparent 10deg 20deg);
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== MOON ===== */
+.moon {
+  position: absolute;
+  top: 50px;
+  right: 120px;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #EEF2FF, #C5CAE9 60%, #9FA8DA 100%);
+  box-shadow: 0 0 0 2px rgba(150,170,220,0.2), 0 0 40px 10px rgba(100,120,180,0.2);
+  opacity: 0;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  transform: translateY(-20px);
+}
+.scene.night .moon {
+  opacity: 1;
+  transform: translateY(0);
+}
+.moon-crater {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(100,110,160,0.25);
+}
+
+/* ===== STARS ===== */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+.scene.night .stars { opacity: 1; }
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ===== CLOUDS ===== */
+.cloud {
+  position: absolute;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50px;
+  transition: opacity 1.2s;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.cloud1 {
+  top: 80px; left: 150px;
+  width: 120px; height: 35px;
+  animation: drift1 18s linear infinite;
+}
+.cloud1::before { width: 55px; height: 55px; top: -28px; left: 18px; }
+.cloud1::after  { width: 40px; height: 40px; top: -20px; left: 55px; }
+
+.cloud2 {
+  top: 50px; left: 350px;
+  width: 90px; height: 28px;
+  opacity: 0.65;
+  animation: drift2 24s linear infinite;
+}
+.cloud2::before { width: 45px; height: 45px; top: -22px; left: 14px; }
+.cloud2::after  { width: 32px; height: 32px; top: -16px; left: 44px; }
+
+@keyframes drift1 { 0%{transform:translateX(0)} 50%{transform:translateX(40px)} 100%{transform:translateX(0)} }
+@keyframes drift2 { 0%{transform:translateX(0)} 50%{transform:translateX(-30px)} 100%{transform:translateX(0)} }
+
+.scene.night .cloud { opacity: 0; }
+
+/* ===== GROUND ===== */
+.ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 90px;
+  background: linear-gradient(180deg, #388E3C 0%, #2E7D32 100%);
+  transition: background 1.5s;
+}
+.scene.night .ground { background: linear-gradient(180deg, #1B5E20 0%, #0d3510 100%); }
+
+/* ===== ROAD ===== */
+.road {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50px;
+  background: #37474F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  border-top: 3px solid #546E7A;
+  transition: background 1.5s;
+}
+.scene.night .road { background: #1a252b; border-top-color: #2d3e44; }
+
+.road-line {
+  width: 44px; height: 5px;
+  background: #FFD600;
+  border-radius: 3px;
+  opacity: 0.7;
+  animation: roadmove 2s linear infinite;
+}
+@keyframes roadmove {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-72px); }
+}
+
+/* ===== BUILDINGS ===== */
+.building {
+  position: absolute;
+  bottom: 48px;
+  transition: background 1.5s;
+}
+.building-left {
+  left: 30px;
+  width: 100px;
+  height: 160px;
+  background: #546E7A;
+  border-radius: 4px 4px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px 10px;
+}
+.building-right {
+  right: 30px;
+  width: 80px;
+  height: 120px;
+  background: #455A64;
+  border-radius: 4px 4px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 10px;
+}
+.scene.night .building-left { background: #263238; }
+.scene.night .building-right { background: #1C2C33; }
+
+.building-window {
+  border-radius: 2px;
+  transition: background 0.8s, box-shadow 0.8s;
+  background: #1a2a33;
+}
+.building-window.lit {
+  background: #FFF176;
+  box-shadow: 0 0 10px 3px rgba(255,230,60,0.5), inset 0 0 6px rgba(255,255,200,0.3);
+}
+
+/* ===== STREET POLES ===== */
+.pole-group {
+  position: absolute;
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#pole1 { left: 200px; }
+#pole2 { left: 400px; }
+#pole3 { left: 600px; }
+
+.lamp-arm {
+  width: 30px; height: 4px;
+  background: #78909C;
+  border-radius: 2px;
+  margin-bottom: 0;
+  align-self: flex-end;
+  margin-right: -2px;
+  transition: background 1s;
+}
+.scene.night .lamp-arm { background: #90A4AE; }
+
+.lamp-head {
+  position: relative;
+  width: 36px; height: 14px;
+  background: #607D8B;
+  border-radius: 8px 8px 4px 4px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0;
+  align-self: flex-end;
+  transition: background 1s;
+}
+
+.lamp-bulb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  margin-top: 6px;
+  background: #37474F;
+  transition: background 0.6s, box-shadow 0.6s;
+}
+
+.led-on .lamp-bulb {
+  background: #FFEE58;
+  box-shadow: 0 0 8px 4px rgba(255,230,60,0.8), 0 0 20px 8px rgba(255,200,30,0.4);
+}
+
+.lamp-glow {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 60px;
+  background: radial-gradient(ellipse, rgba(255,220,50,0.35) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.led-on .lamp-glow { opacity: 1; }
+
+.pole-shaft {
+  width: 6px;
+  height: 100px;
+  background: linear-gradient(180deg, #78909C, #546E7A);
+  border-radius: 3px;
+  transition: background 1s;
+}
+.scene.night .pole-shaft { background: linear-gradient(180deg, #90A4AE, #607D8B); }
+
+.pole-base {
+  width: 18px; height: 8px;
+  background: #455A64;
+  border-radius: 3px;
+  transition: background 1s;
+}
+
+/* ===== CAR ===== */
+.car {
+  position: absolute;
+  bottom: 52px;
+  left: -130px;
+  width: 100px;
+  height: 44px;
+  animation: drive 9s linear infinite;
+}
+@keyframes drive { 0%{left:-130px} 100%{left:110vw} }
+
+.car-body {
+  position: absolute;
+  bottom: 8px;
+  width: 100px; height: 26px;
+  background: linear-gradient(180deg, #E53935, #C62828);
+  border-radius: 8px 16px 4px 4px;
+}
+.car-cabin {
+  position: absolute;
+  bottom: 30px; left: 22px;
+  width: 58px; height: 22px;
+  background: linear-gradient(180deg, #B71C1C, #C62828);
+  border-radius: 10px 10px 0 0;
+}
+.car-window {
+  position: absolute;
+  top: 3px; left: 6px;
+  width: 44px; height: 14px;
+  background: rgba(120,190,255,0.5);
+  border-radius: 6px 6px 0 0;
+}
+.headlight {
+  position: absolute;
+  right: -3px; bottom: 8px;
+  width: 10px; height: 7px;
+  background: #FFF9C4;
+  border-radius: 2px;
+}
+.headlight-beam {
+  position: absolute;
+  right: 7px; bottom: 8px;
+  width: 0; height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 50px solid rgba(255,255,200,0);
+  transition: border-left-color 0.8s;
+}
+.scene.night .headlight-beam {
+  border-left-color: rgba(255,255,200,0.18);
+}
+.taillight {
+  position: absolute;
+  left: -3px; bottom: 8px;
+  width: 8px; height: 7px;
+  background: #E53935;
+  border-radius: 2px;
+  box-shadow: -2px 0 6px rgba(229,57,53,0.5);
+}
+.wheel {
+  position: absolute; bottom: 0;
+  width: 18px; height: 18px;
+  background: #212121;
+  border-radius: 50%;
+  border: 2px solid #616161;
+  animation: spin 0.4s linear infinite;
+}
+.wheel-l { left: 10px; }
+.wheel-r { right: 10px; }
+.wheel-hub {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 7px; height: 7px;
+  background: #9E9E9E;
+  border-radius: 50%;
+}
+
+/* ===== CONTROL PANEL ===== */
+.controls-panel {
+  position: absolute;
+  top: 24px; left: 24px;
+  background: rgba(5, 10, 30, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(80, 120, 220, 0.25);
+  border-radius: 16px;
+  padding: 18px 20px;
+  min-width: 220px;
+  z-index: 100;
+  color: #fff;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(80,120,220,0.2);
+}
+.panel-icon {
+  font-size: 28px;
+  line-height: 1;
+  transition: all 0.5s;
+}
+.panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #E3EAFF;
+}
+.panel-subtitle {
+  font-size: 11px;
+  color: rgba(150,170,240,0.7);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+/* Toggle Button */
+.daylight-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.btn-day {
+  background: linear-gradient(135deg, #FFD600, #FF8F00);
+  color: #4a2c00;
+  box-shadow: 0 4px 15px rgba(255,180,0,0.35);
+}
+.btn-day:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,180,0,0.45); }
+.btn-night {
+  background: linear-gradient(135deg, #1A237E, #283593);
+  color: #90CAF9;
+  box-shadow: 0 4px 15px rgba(26,35,126,0.5);
+}
+.btn-night:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,35,126,0.6); }
+.daylight-btn:active { transform: scale(0.97); }
+
+/* Status Section */
+.status-section { margin-top: 14px; }
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.status-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(180,200,255,0.8);
+}
+.status-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(150,170,240,0.7);
+}
+
+.status-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  transition: background 0.5s, box-shadow 0.5s;
+}
+.dot-green { background: #66BB6A; box-shadow: 0 0 7px #66BB6A; }
+.dot-red   { background: #EF5350; box-shadow: 0 0 7px #EF5350; }
+.dot-off   { background: #37474F; box-shadow: none; }
+.dot-yellow { background: #FDD835; box-shadow: 0 0 7px #FDD835; }
+
+/* LDR bar */
+.status-bar-wrap {
+  margin-top: 4px;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.status-bar {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #42A5F5, #66BB6A);
+  transition: width 1s ease, background 1s;
+}
+
+/* ===== CIRCUIT PANEL ===== */
+.circuit-panel {
+  position: absolute;
+  bottom: 80px; right: 24px;
+  background: rgba(4, 8, 24, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(60, 90, 180, 0.3);
+  border-radius: 14px;
+  padding: 14px 16px;
+  z-index: 100;
+}
+.circuit-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(130, 155, 240, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 10px;
+  font-family: 'Share Tech Mono', monospace;
+}
+.circuit-svg { display: block; }
+
+/* ===== INFO BADGE ===== */
+.info-badge {
+  position: absolute;
+  top: 24px; right: 220px;
+  background: rgba(5,10,30,0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(80,120,220,0.2);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: rgba(180,200,255,0.85);
+  font-size: 12px;
+  z-index: 100;
+  min-width: 160px;
+}
+.info-badge .badge-time {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: #E3EAFF;
+  margin-bottom: 2px;
+  letter-spacing: 0.05em;
+}
+.info-badge .badge-label {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(130,155,240,0.6);
+}
