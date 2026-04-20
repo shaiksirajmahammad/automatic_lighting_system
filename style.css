@@ -541,3 +541,82 @@ body {
   text-transform: uppercase;
   color: rgba(130,155,240,0.6);
 }
+@media (max-width: 768px) {
+
+  body {
+    overflow: auto; /* allow scroll on small screens */
+  }
+
+  .scene {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  /* Scale down whole scene */
+  .scene {
+    transform: scale(0.8);
+    transform-origin: top center;
+  }
+
+  /* Adjust controls panel */
+  .controls-panel {
+    top: 10px;
+    left: 10px;
+    min-width: 160px;
+    padding: 12px;
+  }
+
+  /* Move info badge */
+  .info-badge {
+    top: 10px;
+    right: 10px;
+    min-width: 120px;
+    font-size: 10px;
+  }
+
+  /* Circuit panel */
+  .circuit-panel {
+    right: 10px;
+    bottom: 60px;
+    padding: 10px;
+  }
+
+  /* Buildings smaller */
+  .building-left {
+    width: 70px;
+    height: 120px;
+  }
+
+  .building-right {
+    width: 60px;
+    height: 90px;
+  }
+
+  /* Poles reposition */
+  #pole1 { left: 100px; }
+  #pole2 { left: 200px; }
+  #pole3 { left: 300px; }
+
+  /* Sun & moon smaller */
+  .sun, .moon {
+    width: 60px;
+    height: 60px;
+    right: 40px;
+  }
+
+  /* Car smaller */
+  .car {
+    width: 70px;
+    height: 30px;
+  }
+
+  .car-body {
+    width: 70px;
+    height: 20px;
+  }
+
+  .car-cabin {
+    width: 40px;
+    height: 16px;
+  }
+}
